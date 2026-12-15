@@ -21,7 +21,15 @@ jobs:
           java-version: '17'
 
       - name: Install Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          sudo mkdir -p /usr/local/lib/android/sdk
+          cd /usr/local/lib/android/sdk
+          sudo wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+          sudo unzip cmdline-tools.zip
+          sudo mkdir -p cmdline-tools/latest
+          sudo mv cmdline-tools/* cmdline-tools/latest/
+          yes | sudo cmdline-tools/latest/bin/sdkmanager --licenses
+          sudo cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
