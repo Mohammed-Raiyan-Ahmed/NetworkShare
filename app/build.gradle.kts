@@ -36,7 +36,7 @@ val admobAppId = localProps["ADMOB_APP_ID"]?.toString() ?: ""
 buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
 buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
 manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
-
+}
     buildTypes {
         release {
             isMinifyEnabled = false
