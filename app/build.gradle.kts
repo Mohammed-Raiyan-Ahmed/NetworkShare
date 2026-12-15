@@ -29,14 +29,13 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"${localProps["ADMOB_BANNER_ID"]}\"")
-        buildConfigField(
-            "String",
-            "ADMOB_INTERSTITIAL_ID",
-            "\"${localProps["ADMOB_INTERSTITIAL_ID"]}\""
-        )
-        manifestPlaceholders["ADMOB_APP_ID"] = localProps["ADMOB_APP_ID"] as String
-    }
+val admobBannerId = localProps["ADMOB_BANNER_ID"]?.toString() ?: ""
+val admobInterstitialId = localProps["ADMOB_INTERSTITIAL_ID"]?.toString() ?: ""
+val admobAppId = localProps["ADMOB_APP_ID"]?.toString() ?: ""
+
+buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
+manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
 
     buildTypes {
         release {
