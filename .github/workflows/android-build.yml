@@ -20,16 +20,27 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android SDK
+      - name: Install Android SDK (cmdline-tools)
         run: |
           sudo mkdir -p /usr/local/lib/android/sdk
           cd /usr/local/lib/android/sdk
-          sudo wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
-          sudo unzip cmdline-tools.zip
-          sudo mkdir -p cmdline-tools/latest
-          sudo mv cmdline-tools/* cmdline-tools/latest/
-          yes | sudo cmdline-tools/latest/bin/sdkmanager --licenses
-          sudo cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+          # Download command-line tools
+          wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+
+          # Extract into a temporary folder
+          mkdir temp
+          unzip cmdline-tools.zip -d temp
+
+          # Move ONLY the correct folder into place
+          mkdir -p cmdline-tools/latest
+          mv temp/cmdline-tools/* cmdline-tools/latest/
+
+          # Accept licenses
+          yes | cmdline-tools/latest/bin/sdkmanager --licenses
+
+          # Install required components
+          cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
