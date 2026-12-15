@@ -20,12 +20,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android SDK
-        uses: reactivecircus/android-sdk@v1
-        with:
-          api-level: 34
-          build-tools: 34.0.0
-          components: platform-tools
+      # Optional but safe: ensures sdkmanager + platform-tools are present
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
