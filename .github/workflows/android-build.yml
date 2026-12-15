@@ -20,8 +20,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android SDK (cmdline-tools)
+      - name: Install Android SDK (clean install)
         run: |
+          sudo rm -rf /usr/local/lib/android/sdk
           sudo mkdir -p /usr/local/lib/android/sdk
           cd /usr/local/lib/android/sdk
 
@@ -32,8 +33,10 @@ jobs:
           mkdir temp
           unzip cmdline-tools.zip -d temp
 
-          # Move ONLY the correct folder into place
+          # Create clean cmdline-tools/latest folder
           mkdir -p cmdline-tools/latest
+
+          # Move ONLY the inner cmdline-tools content
           mv temp/cmdline-tools/* cmdline-tools/latest/
 
           # Accept licenses
